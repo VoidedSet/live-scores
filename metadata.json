@@ -1,0 +1,8 @@
+{
+  "name": "Live0",
+  "description": "\"Football Live Scores right on your notification panel!\"",
+  "uuid": "livescores@voidedset.github.com",
+  "shell-version": [
+    "46"
+  ]
+}
