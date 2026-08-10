@@ -15,9 +15,10 @@ import { REFRESH_RATE, API } from "./utils.js";
 const SimpleScore = GObject.registerClass(
   class SimpleScore extends PanelMenu.Button {
     _init() {
-      super._init(0.5, _("Barca Scores"));
+      super._init(0.5, _("Live Scores"));
       this._matches = [];
       this._currentIndex = 0;
+      // this.actor.set_style("border: 1px solid rgba(255, 209, 130, 0.97);");
 
       let box = new St.BoxLayout({
         vertical: false,
@@ -25,18 +26,16 @@ const SimpleScore = GObject.registerClass(
         style: "spacing: 6px;",
       });
 
-      // 1. Status (e.g. "FT", "35'", "12/03")
       this._lblStatus = new St.Label({
         text: "--",
         y_align: Clutter.ActorAlign.CENTER,
         style: "color: #bbb; font-size: 0.85em; margin-right: 4px;",
       });
 
-      // 2. Home Side
       this._boxHome = new St.BoxLayout({ vertical: false });
       this._iconHome = new St.Icon({
         gicon: null,
-        icon_size: 16,
+        icon_size: 20,
         y_align: Clutter.ActorAlign.CENTER,
       });
       this._lblHome = new St.Label({
@@ -47,14 +46,12 @@ const SimpleScore = GObject.registerClass(
       this._boxHome.add_child(this._iconHome);
       this._boxHome.add_child(this._lblHome);
 
-      // 3. Score
       this._lblScore = new St.Label({
         text: "-",
         y_align: Clutter.ActorAlign.CENTER,
         style: "font-weight: 800; margin-left: 6px; margin-right: 6px;",
       });
 
-      // 4. Away Side
       this._boxAway = new St.BoxLayout({ vertical: false });
       this._lblAway = new St.Label({
         text: "",
@@ -63,7 +60,7 @@ const SimpleScore = GObject.registerClass(
       });
       this._iconAway = new St.Icon({
         gicon: null,
-        icon_size: 16,
+        icon_size: 20,
         y_align: Clutter.ActorAlign.CENTER,
       });
       this._boxAway.add_child(this._lblAway);
@@ -97,13 +94,11 @@ const SimpleScore = GObject.registerClass(
 
       const direction = event.get_scroll_direction();
       if (direction === Clutter.ScrollDirection.UP) {
-        // Future
         if (this._currentIndex < this._matches.length - 1) {
           this._currentIndex++;
           this._updateDisplay();
         }
       } else if (direction === Clutter.ScrollDirection.DOWN) {
-        // Past
         if (this._currentIndex > 0) {
           this._currentIndex--;
           this._updateDisplay();
@@ -120,11 +115,9 @@ const SimpleScore = GObject.registerClass(
     _process(allMatches) {
       this._matches = allMatches;
       if (this._matches.length === 0) {
-        this._lblScore.set_text("No Data");
         return;
       }
 
-      // Priority: 1. Live ('in'), 2. Upcoming ('pre'), 3. Last Played
       let index = this._matches.findIndex((m) => m.status === "in");
       if (index === -1)
         index = this._matches.findIndex((m) => m.status === "pre");
